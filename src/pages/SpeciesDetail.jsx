@@ -1,15 +1,13 @@
 // ##### IMPORTS #####
 // COMPONENTS
 import ErrorComponent from "../components/Error";
-import SD_card_syn_bas from "../components/SD_card_syn_bas.jsx";
-import SD_card_taxonomy from "../components/SD_card_taxonomy.jsx";
-import SD_card_env from "../components/SD_card_env.jsx";
+import SD_card_info from "../components/SD_card_info.jsx";
 import SD_card_map from "../components/SD_card_map.jsx";
 import SD_card_ref from "../components/SD_card_ref.jsx";
 import SD_length from "../components/SD_length";
 import SD_links from "../components/SD_links";
 import SD_traits from "../components/SD_traits";
-import Skeleton from "../components/Skeleton";
+import { SD_HardSkeleton, SD_SoftSkeleton } from "../components/Skeleton";
 // HOOKS
 import { useGBIF, useOccurrencesGBIF } from "../hooks/useGBIF";
 import { useSpeciesDetail } from "../hooks/useSpeciesDetail";
@@ -23,6 +21,8 @@ export default function SpeciesDetail() {
 
 
   // ##### HOOKS & VARIABLES #####
+  const loadingTestHard = false; // TESTER 1
+  const loadingTestSoft = false; // TESTER 2
   // Species ID from URL
   const { id } = useParams();
   // Hooks (fetch/cache)
@@ -46,65 +46,55 @@ export default function SpeciesDetail() {
   const otherUrl = getOtherLink(species?.other_id);
 
 
-  // ##### ERROR (HARD DEPENDENCY) #####
-  if (!s_load && !species) return <ErrorComponent title="404" message="Species not found" />;
+  // ##### ERROR (HARD DEPENDENCY) & LOADING #####
   if (s_err) return <ErrorComponent title="Oh no!" message="Error fetching species details" />;
+  if (!s_load && !species) return <ErrorComponent title="404" message="Species not found" />;
+
+  if (!s_err && (!species || s_load || loadingTestHard)) return <SD_HardSkeleton />;
   
   
   // ##### RENDERING #####
   return (
     <section id="details-container">
 
-
       {/* ### LEFT COLUMN ### */}
       <div id="details-left">
-
-          {/* Loading */}
-          {s_load ? ( <Skeleton id="species-header" padding="10px" /> ) : (
-
-            // Header (L)
-            <div id="species-header">
-              <div id="species-name-container">
-                <h3 id="species-name">{species?.scientific_name}</h3>
-                <h4 id="species-authority">{species?.authority}</h4>
-              </div>
-
-              {/* Links */}
-              <SD_links gbifUrl={gbifUrl} wormsUrl={wormsUrl} otherUrl={otherUrl} />
-            </div>
-          )}
-
-        {/* Error (SOFT DEPENDENCY, cards) */}
-        {g_err ? ( <ErrorComponent title="Oh no!" message="Error in GBIF data recovery" id="gbif-error" /> ) : (
-
-          // Loading cards
-          <div id="species-card">
-            {/* GBIF */}{!isDataReady ? ( <>
-              <Skeleton className="card-section" count={3} />     {/* Synonyms & Basionym, Taxonomy, Environment */}
-              <Skeleton className="card-section" height={400} />  {/* Occurrences */}
-              <Skeleton className="card-section" height={140} />  {/* References */}
-            </> ) : ( <>
-
-              {/* Cards */}
-              <SD_card_syn_bas basionym={basionym} synonyms={synonyms} />
-              <SD_card_taxonomy taxonomy={taxonomy} />
-              <SD_card_env environment={species?.filters?.environment} />
-              { // Map
-                map_load ? ( <Skeleton className="card-section" height={400} /> ) :
-                map_err ? ( <ErrorComponent title="Oh no!" message="GBIF Map Service unavailable" id="gbif-error" /> ) :
-                ( <SD_card_map gbifOldID={gbifOldID} /> )
-              }
-              <SD_card_ref gbifID={species?.gbif_id} customRef={ref} />
-            </> )}
+        {/* # Header (L) # */}
+        <div id="species-header">
+          <div id="species-name-container">
+            <h3 id="species-name">{species?.scientific_name}</h3>
+            <h4 id="species-authority">{species?.authority}</h4>
           </div>
-        )}
-      </div>
+          {/* # Links # */}
+          <SD_links gbifUrl={gbifUrl} wormsUrl={wormsUrl} otherUrl={otherUrl} />
+        </div>
 
+        {/* # Error (SOFT DEPENDENCY) & Loading # */}
+        <div id="species-card">
+          {g_err && <ErrorComponent title="Oh no!" message="Error in GBIF data recovery" id="gbif-error" />}
+          {!g_err && (!isDataReady || map_load || loadingTestSoft) && <SD_SoftSkeleton />}
+
+          {!g_err && isDataReady && !map_load && !loadingTestSoft && ( <>
+            {/* # Info # */}
+            <SD_card_info
+              basionym={basionym}
+              synonyms={synonyms}
+              taxonomy={taxonomy}
+              environment={species?.filters?.environment}
+            />
+            { // Map
+              map_err ? ( <ErrorComponent title="Oh no!" message="GBIF Map Service unavailable" id="gbif-error" /> ) :
+              ( <SD_card_map gbifOldID={gbifOldID} /> )
+            }
+          </> )}
+          {/* # References # */}
+          <SD_card_ref gbifID={species?.gbif_id} customRef={ref} />
+        </div>
+      </div>
 
       {/* ### RIGHT COLUMN ### */}
       <div id="details-right">
-
-        {/* Header (R) */}
+        {/* # Header (R) # */}
         <div id="anat-header">
           <h4 id="anat-title">Anatomy</h4>
           <div id="anat-legend">
@@ -112,13 +102,10 @@ export default function SpeciesDetail() {
             <p><span className="bar m"></span> Male</p>
           </div>
         </div>
-
-        { // Loading
-          s_load ? ( <> <Skeleton id="length-section" /><Skeleton id="traits-section" /> </> ) :
-
-          // Lenght Bars and Traits
-          ( <> <SD_length data={lengthData} /><SD_traits traits={traits} /> </> )
-        }
+        {/* # Length # */}
+        <SD_length data={lengthData} />
+        {/* # Traits # */}
+        <SD_traits traits={traits} />
       </div>
     </section>
   )

@@ -134,6 +134,12 @@
 
 /* ##### RESPONSIVE DESIGN ##### */
 @media (max-width: 768px) {
+  .nav-btn {
+    flex: 1;
+    min-width: 0px;
+  }
+  .nav-btn h2, #nav-icon { font-size: small; font-weight: 500; }
+
   .footer-content {
     flex-direction: column;
     gap: 1.5rem;

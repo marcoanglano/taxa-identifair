@@ -13,7 +13,7 @@
   gap: 2rem;
   background-color: var(--sec-color-D);
   overflow: hidden;
-  max-height: 250px;
+  min-height: 250px;
 }
 /* Alternate design */
 .block:nth-child(even) .block-content { order: 2; }
@@ -66,15 +66,17 @@
 /* ##### RESPONSIVE DESIGN ##### */
 @media (max-width: 768px) {
     .block {
-        grid-template-columns: 1fr;
-        max-height: none;
-        min-height: auto;
+      grid-template-columns: 1fr;
+      gap: 0;
     }
 
     .block:nth-child(even) .block-content { order: 1; }
     .block:nth-child(even) .block-image-wrapper { order: 2; }
-    .block-image-wrapper { height: 200px; }
-
+    
+    .block-image-wrapper {
+      height: auto;
+      min-height: auto;
+    }
     .block-image,
     .block:nth-child(even) .block-image {
         -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 100%);

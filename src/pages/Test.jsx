@@ -10,14 +10,15 @@ import { Link } from "react-router-dom";
 
 // ##### SETTING CONTENT #####
 // Test icon, test picture and test details
-const iconList = [
-    {size: 24, text: "24px, default color.", color: "black"},
-    {size: 48, text: "48px (default), error color.", color: "var(--error-color)"},
-    {size: 96, text: "96px, male color.", color: "var(--male-color)"},
-    {size: 192, text: "192px, female color.", color: "var(--female-color)"}
-]
 const iconUrl = "https://fraywmircvjqozsywdfx.supabase.co/storage/v1/object/public/icons/i_TEST.svg";
-const descUrl = "https://fraywmircvjqozsywdfx.supabase.co/storage/v1/object/public/species/TEST_0211.svg";
+const testUrl = "https://fraywmircvjqozsywdfx.supabase.co/storage/v1/object/public/species/TEST_0211.svg";
+const missUrl = "https://ecgusoagegppoyeavvzg.supabase.co/storage/v1/object/public/species/MISSING_v3_01.svg";
+const iconList = [
+    {size: 24, text: "24px, default color.", color: "black", img: testUrl},
+    {size: 48, text: "48px (default), error color.", color: "var(--error-color)", img: testUrl},
+    {size: 96, text: "96px, male color.", color: "var(--male-color)", img: missUrl},
+    {size: 192, text: "192px, female color.", color: "var(--female-color)", img: missUrl}
+]
 const tooltipText = "This is a test tooltip text.";
 // Test accordions
 const accContent = [
@@ -64,7 +65,7 @@ export default function Test() {
                         size={ic.size}
                         color={ic.color}
                         tooltipText={`${ic.text} ${tooltipText}`}
-                        tooltipImage={descUrl}
+                        tooltipImage={ic.img}
                     />
                 ))}
             </div>

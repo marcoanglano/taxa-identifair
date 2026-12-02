@@ -13,7 +13,7 @@ export default function ID_traits({
 }) {
     return (
         <div id="traits-container">
-            <h4>Traits</h4>
+            <h4 id="id-traits-title" >Traits</h4>
 
             {/* ### ACCORDION ### */}
             <Accordion

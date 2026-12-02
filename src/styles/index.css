@@ -49,8 +49,13 @@ h3 /* Page title */ {
   font-size: x-large;
 }
 h4 /* Section title, Authority */ {
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.5rem;
   font-size: large;
+}
+#changelog-page h2 {
+  margin-bottom: 0.7rem;
+  font-size: large;
+  font-weight: bold;
 }
 h5 /* Subsection title */ {
   margin-bottom: 0.2rem;
@@ -95,17 +100,17 @@ a[target="_blank"]:not(.logo-button)::after /* When new tab */ {
 /* ##### ROOT ##### */
 :root {
   /* ### COLOURS ### */
-  --prim-color: #0A1128; /* Prussian Blue */
-  --prim-color-L: #001F54; /* Deep Navy */
-  --prim-color-LL: #034078; /* Yale Blue */
-  --prim-color-LLL: #1282A2; /* Cerulean */
-  --sec-color-DD: #88BFCF; /* Sky Blue (Light) */
-  --sec-color-D: #C3DEE5; /* Pale Sky */
-  --sec-color: #FEFCFB; /* White */
+  --prim-color: #0A1128;      /* Prussian Blue */
+  --prim-color-L: #001F54;    /* Deep Navy */
+  --prim-color-LL: #034078;   /* Yale Blue */
+  --prim-color-LLL: #1282A2;  /* Cerulean */
+  --sec-color-DD: #88BFCF;    /* Sky Blue (Light) */
+  --sec-color-D: #C3DEE5;     /* Pale Sky */
+  --sec-color: #FEFCFB;       /* White */
 
-  --error-color: #D63230; /* Tomato Jam */
-  --female-color: #F39237; /* Carrot Orange */
-  --male-color: #1C77C3; /* Twitter Blue */
+  --error-color: #D63230;     /* Tomato Jam */
+  --female-color: #F39237;    /* Carrot Orange */
+  --male-color: #1C77C3;      /* Twitter Blue */
 
   /* ### BRIGHTNESS ### */
   --low: 1.05;
@@ -113,6 +118,7 @@ a[target="_blank"]:not(.logo-button)::after /* When new tab */ {
   --brighter: 1.40;
   
   /* ### SHADOW ### */
-  --shadow: 0.2rem 0.2rem 0.2rem grey; /* Bars, Links */
-  --contrast: 0.05rem 0.05rem 0.05rem black; /* Text */
+  --shadow: 0.2rem 0.2rem 0.2rem grey;                      /* Bars, Links */
+  --notify: 0.3rem 0.3rem 0.3rem rgba(128, 128, 128, 0.3);  /* Notification */
+  --contrast: 0.05rem 0.05rem 0.05rem black;                /* Text */
 }

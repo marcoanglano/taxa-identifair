@@ -1,7 +1,7 @@
 /* ##### CONTAINERS ##### */
 #details-container {
   display: flex;
-  gap: 20px;
+  gap: 2rem;
 }
 #details-left { flex: 1; }
 #details-right {
@@ -9,15 +9,19 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 1rem;
 }
+
+/* ##### SKELETONS ##### */
+.sk-acc-section {height: 41.6px;}
+.sk-acc-section-2 {height: 85.2px;}
 
 
 /* ##### LEFT COLUMN (NAME, CARDS) ##### */
-.card-section {
-  margin-top: 5px;
-  min-height: 95px;
-  padding: 10px;
+#species-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
 }
 #gbif-error { margin-bottom: 50px; }
 
@@ -25,11 +29,11 @@
 /* Name */
 #species-header {
   display: flex;
+  gap: 15px;
   min-height: 85px;
 }
 #species-name-container {
-  margin-right: 5px;
-  padding: 10px;
+  padding: 10px 0;
   width: 100%;
 }
 #species-name { font-style: italic; }
@@ -39,7 +43,6 @@
   align-items: center;
   display: flex;
   gap: 5px;
-  margin-right: 10px;
 }
 .logo-button {
   background-color: transparent;
@@ -57,16 +60,18 @@
 }
 .logo { height: 30px; }
 
-/* # CARD: SYNONYMS & BASIONYM # */
-#no-nomenclature { opacity: 0.6; }
+/* CARD: INFO */
+#info-section { margin-top: 2rem; }
+.acc-info-content .card-section { margin-top: 1rem; }
+.no-card-data { opacity: 0.6; }
 #syn-bas { list-style-type: none; }
 .bas {
   font-weight: bold;
   margin-bottom: 4px;
 }
 
-/* # CARD: OCCURRENCES # */
-#map-section { min-height: 400px; }
+/* # CARD: MAP # */
+#map-section { min-height: 380px; }
 #map-div {
   border: 1px solid var(--prim-color);
   border-radius: 12px;
@@ -86,7 +91,6 @@
 }
 
 /* # CARD: REFERENCES # */
-#ref-section { min-height: 140px;}
 #ref-list {
   font-size: small;
   text-align: justify;
@@ -172,7 +176,7 @@
   display: flex;
   flex-direction: column;
   gap: 5px;
-  min-height: 200px;
+  min-height: 100px;
   padding: 10px;
 }
 .sd-traits-grid {
@@ -188,9 +192,10 @@
   #details-container { flex-direction: column; }
   #details-left, #details-right { width: 100%; }
 
-  #species-header { flex-direction: column; min-height: 160px; }
-  #species-logos {
-    justify-content: center;
-    margin: 0 0 10px 0;
+  #species-header {
+    flex-direction: column;
+    min-height: 160px;
   }
+  #species-name-container {text-align: center; }
+  #species-logos { justify-content: center; }
 }

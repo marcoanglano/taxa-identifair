@@ -1,7 +1,41 @@
-# CHANGELOG
+# Full Changelog
 
 ## v1 - Public Release
 First public release. DOI, licences, frontend readability.
+### 2026-12-02 “1.0.3 – General style fixes & usability”
+- dev.20261202 – Pointed prosome angles & SD loading/error logic:
+    - New states for 'PR, Postero-lateral angles': Pointed becomes 'Pointed (1)' and 'Pointed (2)' (referring to nr. of points).
+    - SpeciesDetail.jsx skeletons defined in Skeleton.jsx.
+    - SpeciesDetail.jsx error/loading logic edited accordingly (also in the lazy import).
+- dev.20261201 – Identify, mobile styles:
+    - ID_mobileJump.jsx created, to handle jump between sections (including a notification for matching species).
+    - Minor style changes and fixes (mobile).
+- dev.20261130 – Identify, error/loading & styles:
+    - Identify.jsx skeleton defined in Skeleton.jsx.
+    - Identify.jsx error/loading logic edited accordingly (also in the lazy import).
+    - Minor style changes and fixes (PC).
+- dev.20261127 – Identify, how to use:
+    - Added 'How to use' to the Identify page.
+- dev.20261125 – Species Detail, info card:
+    - SD_card_syn_bas, SD_card_taxonomy and SD_card_env joined in SD_card_info, displayed as compact Accordion.
+    - Skeletons fixed accordingly.
+    - Minor style fixes.
+- dev.20261124 – Small fix (Accordion):
+    - Minor changes in Accordion.css (content visualization).
+- dev.20261123 – Small fix (Homepage & Full Changelog):
+    - Homepage mobile visualization fix (images are not cut on the sides anymore).
+    - Accordions in the Full Changelog are now separated by a title ('Latest Version', 'Previous Versions').
+    - Minor style fixes.
+- dev.20261122 – Lazy Import & SheldonJPlankton.svg:
+    - Lazy import now implemented for Identify and SpeciesDetail pages.
+    - Error.png substituted by Error.svg (file size reduced).
+    - Missing_01.svg substituted by Missing_v3_01.svg (now showing Sheldon J. Plankton).
+    - State buttons wrap fix in Identify page (occasional overflow on mobile and large zoom).
+- dev.20261120 – Spined Prosome angles & Minor fixes:
+    - New states for 'PR, Postero-lateral angles': 'Spined (1)' and 'Spined (2)'. The number refers to the nr. of spines.
+    - Navbar mobile fix (exceeding viewport size).
+    - Homepage fix (occasional text overflow).
+    - Identify: traits order fix (they are now listed in alphabetical order).
 ### 2026-11-18 “1.0.2 – New Tooltip Style & GBIF ID”
 - dev.20261118 – Dataset update:
     - Prosome front shape trait now support a new state: 'Subtriangular'.

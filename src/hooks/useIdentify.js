@@ -92,7 +92,12 @@ export default function useIdentify() {
                             value: s.state_label,
                             stateIcon: s.state_icon_url
                         }))
-                    }));
+                    }))
+                    .sort((a, b) => {
+                        const catCompare = (a.category || "").localeCompare(b.category || "");
+                        if (catCompare !== 0) return catCompare;
+                        return (a.name || "").localeCompare(b.name || "", undefined, { numeric: true });
+                    });
                     setAllTraits(normalizedTraits);
                 }
             }
@@ -381,7 +386,6 @@ export default function useIdentify() {
                 return a.scientific_name.localeCompare(b.scientific_name);
             });
     }, [rawMatchingSpecies, appliedFilters, selectedTraits]);
-
 
     return {
         filtersSchema,

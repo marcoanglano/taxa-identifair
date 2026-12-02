@@ -1,18 +1,20 @@
 // ##### IMPORTS #####
 // LIB
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Route, Routes } from "react-router-dom";
 // COMPONENTS
 import Error from "./components/Error";
 import Footer from "./components/Footer";
 import Navbar from "./components/Navbar";
+import { IdentifySkeleton, SD_HardSkeleton } from "./components/Skeleton";
 // PAGES
 import Home from "./pages/Home";
 import Changelog from "./pages/Changelog";
-import Identify from "./pages/Identify";
-import SpeciesDetail from "./pages/SpeciesDetail";
 import SpeciesList from "./pages/SpeciesList";
 import Test from "./pages/Test";
+// PAGES (lazy)
+const Identify = lazy(() => import("./pages/Identify"));
+const SpeciesDetail = lazy(() => import("./pages/SpeciesDetail"));
 // SERVICES
 import { getIdentificationDataset } from "./services/dataService";
 // TITLE & SUBTITLE
@@ -48,18 +50,30 @@ export default function App() {
 
       {/* MAIN & ROUTES */}
       <main id="app-main">
-        <Routes>
-          <Route path="/" element={<Home />} />
+        <Suspense fallback={<div className="loading-fallback">Loading...</div>}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/changelog" element={<Changelog />} />
+            <Route path="/species" element={<SpeciesList />} />
+            <Route path="/test" element={<Test />} />
+            
+            {/* Lazy Identify */}
+            <Route path="/identify" element={
+              <Suspense fallback={<IdentifySkeleton />}>
+                <Identify />
+              </Suspense>
+            } />
+            {/* Lazy SpeciesDetail */}
+            <Route path="/species/:id" element={
+              <Suspense fallback={<SD_HardSkeleton />}>
+                <SpeciesDetail />
+              </Suspense>
+            } />
 
-          <Route path="/changelog" element={<Changelog />} />
-          <Route path="/identify" element={<Identify />} />
-          <Route path="/species/:id" element={<SpeciesDetail />} />
-          <Route path="/species" element={<SpeciesList />} />
-          <Route path="/test" element={<Test />} />
-
-          {/* Catch all: */}
-          <Route path="*" element={<Error title="404" id="404" />} />
-        </Routes>
+            {/* Catch all: */}
+            <Route path="*" element={<Error title="404" id="404" />} />
+          </Routes>
+        </Suspense>
       </main>
 
       {/* FOOTER */}

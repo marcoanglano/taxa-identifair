@@ -1,6 +1,6 @@
 // ##### IMPORTS #####
 // ASSETS
-import ErrorImage from "../assets/Error.png";
+import ErrorImage from "../assets/Error.svg";
 // LIB
 import { Link } from "react-router-dom";
 

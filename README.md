@@ -7,27 +7,20 @@ Website based on React + Vite, which collects the main information available on 
 
 
 ## Roadmap 🛣️
-### v0.6 - General efficiency
-General revision of database, code and style to improve efficiency before the first deployment.
+### v1 - Public Release
+First public release. DOI, licences, frontend readability.
 
 
 ### Future versions
 - **DATABASE:**
     - Expand available traits.
-    - Use SQL Views to improve efficiency and speed.
+    - Expand available taxa by creating new datasets.
 - **GENERAL CODE:**
-    - Footer: link to full changelog.
-    - Styles: animations, general feedback to improve user experience.
     - Implement AI assistant.
 - **COMPONENTS:**
-    - Error:
-        - Draw GIFs for the Error component.
     - Navbar:
-        - Add search function for species.
+        - Add search function for species. (Genus? Family? Taxonomic info in general?)
 - **PAGES:**
-    - Home:
-        - Hero element to improve user experience (title, aim of the website, full picture, etc.).
-        - “What’s new” (latest update).
     - Identify:
         - Substitute accordions with interactive calanoid picture? Or maybe use it for SpeciesDetail.
         - “Best match” function in case of “no results”. Maybe allow it just for 3+ selected traits?
@@ -37,12 +30,11 @@ General revision of database, code and style to improve efficiency before the fi
     - Personalized key [NEW]:
         - Allows to select preferred traits, and generates a full, old-style identification key with priority to the selected traits.
     - SpeciesDetail:
-        - Improve trait section: icons, f/m/common traits, etc.
         - Gallery (from GBIF? Filter cards and documents).
         - Interactive, full picture of the species.
     - SpeciesList:
         - Search function with filters (family, genus, environment, etc.).
-        - Family icons.
+        - Family icons?
         - Improve visualization (grid/list), family icons first.
     - Traits [NEW]:
         - Dedicated page, similar to SpeciesList and SpeciesDetail, but for traits.

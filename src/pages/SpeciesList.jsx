@@ -2,7 +2,7 @@
 // COMPONENTS
 import Accordion from "../components/Accordion";
 import ErrorComponent from "../components/Error";
-import Skeleton from "../components/Skeleton";
+import { FamilyAccordionSkeleton, SpeciesListSkeleton } from "../components/Skeleton";
 // HOOKS
 import { useFamilies } from "../hooks/useSpeciesList";
 // LIB
@@ -36,7 +36,7 @@ export default function SpeciesList() {
         content: (
           <div>
             {/* LOADING */}
-            {loadingFamilies && <Skeleton className="species-list" height="24px" width="200px" count={3} />}
+            {loadingFamilies && <FamilyAccordionSkeleton />}
             {/* LOADED: ERROR */}
             {loadingFamilies && errorFamilies && <ErrorComponent title="Oh no!" message={errorFamilies} />}
 
@@ -69,10 +69,7 @@ export default function SpeciesList() {
       <h3>Species List</h3>
 
       {/* LOADING */}
-      {loadingFamilies && <>
-        <p id="list-loading">Loading families...</p>
-        <Skeleton height="40px" margin="0 0 2px 0" count={2} />
-      </>}
+      {loadingFamilies && <SpeciesListSkeleton />}
       {/* LOADED: ERROR */}
       {!loadingFamilies && errorFamilies && (<ErrorComponent title="Error" message={errorFamilies} />)}
 

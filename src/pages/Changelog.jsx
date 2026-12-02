@@ -48,6 +48,7 @@ export default function Changelog() {
                 {/* 1. LATEST VERSION */}
                 {latestItem.length > 0 && (
                 <div className="changelog-latest-group">
+                    <h2>Latest Version</h2>
                     <Accordion items={latestItem} defaultAllOpen={true} />
                 </div>
                 )}
@@ -55,7 +56,8 @@ export default function Changelog() {
                 {/* 2. PREVIOUS VERSIONS */}
                 {olderItems.length > 0 && (
                 <div className="changelog-history-group">
-                    <Accordion items={olderItems} singleOpen={true} />
+                    <h2>Previous Versions</h2>
+                    <Accordion items={olderItems} />
                 </div>
                 )}
         </section>
