@@ -10,6 +10,7 @@ import { IdentifySkeleton, SD_HardSkeleton } from "./components/Skeleton";
 // PAGES
 import Home from "./pages/Home";
 import Changelog from "./pages/Changelog";
+import HowToUse from "./pages/HowToUse";
 import SpeciesList from "./pages/SpeciesList";
 import Test from "./pages/Test";
 // PAGES (lazy)
@@ -50,10 +51,10 @@ export default function App() {
 
       {/* MAIN & ROUTES */}
       <main id="app-main">
-        <Suspense fallback={<div className="loading-fallback">Loading...</div>}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/changelog" element={<Changelog />} />
+            <Route path="/howtouse" element={<HowToUse />} />
             <Route path="/species" element={<SpeciesList />} />
             <Route path="/test" element={<Test />} />
             
@@ -73,7 +74,6 @@ export default function App() {
             {/* Catch all: */}
             <Route path="*" element={<Error title="404" id="404" />} />
           </Routes>
-        </Suspense>
       </main>
 
       {/* FOOTER */}

@@ -90,6 +90,7 @@ export default function useIdentify() {
                         states: (t.trait_states || []).map(s => ({
                             id: s.id_state,
                             value: s.state_label,
+                            sort: s.sort_order,
                             stateIcon: s.state_icon_url
                         }))
                     }))

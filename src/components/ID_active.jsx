@@ -3,6 +3,7 @@
 import Icon from "./Icon";
 
 export default function ID_active({ selectedTraits = [], onRemove }) {
+    const activeTooltip = "Currently selected traits are displayed here. Click on them to de-select the respective trait.";
 
 
     // ##### SYMMETRY HANDLING #####
@@ -42,7 +43,9 @@ export default function ID_active({ selectedTraits = [], onRemove }) {
     return (
         <div id="active-states">
             <h4 className="title-margin">
-                Selected Traits{activeBadges.length ? (` (${activeBadges.length})`) : ""}
+                Selected Traits
+                {activeBadges.length ? (` (${activeBadges.length}) `) : " "}
+                <Icon size={20} tooltipText={activeTooltip} />
             </h4>
 
             {/* # ACTIVE STATES # */}

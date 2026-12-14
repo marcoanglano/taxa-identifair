@@ -3,6 +3,7 @@
 import { useRef } from "react";
 // COMPONENTS
 import ErrorComponent from "../components/Error";
+import Icon from "../components/Icon";
 import ID_active from "../components/ID_active";
 import ID_filters from "../components/ID_filters";
 import ID_matching from "../components/ID_matching";
@@ -25,6 +26,13 @@ export default function Identify() {
     matchingSpecies, loadingMatching, error
   } = useIdentify();
   const hasAnySelection = selectedTraits.length > 0 || hasDraftValues;
+  // Tooltips
+  const helpTooltip = <>
+    This page makes extensive use trait icons. Check the full list <a href="/howtouse#how-to-icons" target="_blank">
+      <u>here</u>
+    </a>.
+  </>;
+  const filtersTooltip = "Use contextual filters to apply further criteria of exclusion to your matching species. You need to select at least one trait to apply filters.";
   
 
   // ##### ERROR & LOADING #####
@@ -38,23 +46,14 @@ export default function Identify() {
 
       {/* ### Left column ### */}
       {!error && !loadingTraits && !loadingTest && ( <>
-        <h3 id="identify-title">Identify</h3>
+        <h3 id="identify-title">Identify <Icon size={30} hover={false} tooltipText={helpTooltip} /></h3>
         <div id="identify-container">
           <div id="identify-left">
-            <div id="identify-tutorial-container">
-              <h4>How to use:</h4>
-              <ul id="identify-tutorial">
-                <li>Click on <b>traits</b> (one or more of them) to start identifying species, you can also de-select them from the 'Selected Traits' section.</li>
-                <li>Use <b>contextual filters</b> to apply further criteria of exclusion when at least a trait is selected.</li>
-                <li>'Matching Species' will alert you if a species can't be excluded because of missing data (open the accordion to see which data are missing).</li>
-                <li>When hovered with the mouse (or touched from mobile), <b>icons</b> display explanatory notes and drawings.</li>
-              </ul>
-            </div>
             
             {/* # Filters # */}
             <div id="filters-container">
               <div className="filters-header">
-                <h4>Contextual filters</h4>
+                <h4>Contextual filters <Icon size={20} tooltipText={filtersTooltip} /></h4>
                 <button
                   type="button"
                   className="btn-filter-clear"

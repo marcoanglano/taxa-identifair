@@ -1,4 +1,6 @@
 // ##### IMPORTS #####
+// COMPONENTS
+import Icon from "./Icon.jsx";
 // LIB
 import { Link } from "react-router-dom";
 // VERSION
@@ -17,12 +19,17 @@ export default function Footer({ releaseInfo }) {
             day: "numeric",
         })
         : "Nov 2026";
+    // Functions
     function copyContact() {
         navigator.clipboard
         .writeText(author.email)
         .then(() => alert("Email copied to clipboard!"))
         .catch((err) => console.error("Failed to copy contact email:", err));
     }
+    // Tooltips
+    const tooltipText = ( <>
+        More details on the licenses <Link to="/howtouse#how-to-licence" target="_blank"><u>here</u></Link>
+    </> );
 
 
     // ##### RENDERING #####
@@ -52,7 +59,13 @@ export default function Footer({ releaseInfo }) {
 
                 {/* 2: LICENSES & OPEN SCIENCE */}
                 <div className="footer-col">
-                    <h5 className="footer-title">©️ Licenses & Open Science</h5>
+                    <h5 className="footer-title">
+                        ©️ Licenses & Open Science <Icon
+                            hover={false}
+                            size={20}
+                            tooltipText={tooltipText}
+                            />
+                    </h5>
                     <p className="footer-item">
                         Code License:{" "}
                         <a
@@ -75,17 +88,7 @@ export default function Footer({ releaseInfo }) {
                         CC BY 4.0
                         </a>
                     </p>
-                    {/* <p className="footer-item">
-                        Standard:{" "}
-                        <a
-                        href="https://dwc.tdwg.org/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="footer-link"
-                        >
-                        Darwin Core compliant
-                        </a>
-                    </p> */}
+                    {/*<p><Link to="/howtouse#how-to-licence">Test</Link></p>*/}
                 </div>
 
                 {/* 3: AUTHORS & CONTACTS */}

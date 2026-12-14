@@ -1,13 +1,18 @@
 // ##### IMPORTS #####
+// COMPONENTS
+import Icon from "./Icon.jsx";
+// UTILS
 import { formatLength } from "../utils/speciesHelpers.jsx";
 
-
-// ##### RENDERING #####
 export default function SD_length({ data }) {
     const hasData = data.fMean !== null || data.mMean !== null;
+    const lengthTooltip = "The bars represent the mean total body length for each sex.";
+
+
+    // ##### RENDERING #####
     return (
         <div id="length-section">
-            <h5>Total length:</h5>
+            <h5>Total length <Icon size={20} tooltipText={lengthTooltip}/></h5>
 
             {/* ### LENGTH BARS ### */}
             {hasData ? (<>

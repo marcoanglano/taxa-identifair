@@ -4,11 +4,13 @@
 // COMPONENTS
 import { MapContainer, TileLayer } from "react-leaflet";
 import GbifHexLayer from "./GBIFHexLayer";
+import Icon from "./Icon";
 // MAP STYLE
 import 'leaflet/dist/leaflet.css';
 
 
-// ##### MAP CONFIGURATION #####
+// ##### CONFIGURATION #####
+const mapTooltip = "This map displays the occurrences reported in GBIF for this species.";
 const URL_MAP = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}"
 const ATTR_MAP = "Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ"
 
@@ -18,7 +20,7 @@ export default function SD_card_map({ gbifOldID }) {
     // ##### RENDERING #####
     return (
         <div className="card-section" id="map-section">
-            <h5>Occurrences:</h5>
+            <h5>Occurrences <Icon size={20} tooltipText={mapTooltip}/></h5>
             <div id="map-div">
                 <MapContainer
                     id="map-container"

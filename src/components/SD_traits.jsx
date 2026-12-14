@@ -6,11 +6,12 @@ import Icon from "../components/Icon";
 import { useMemo } from "react";
 
 
-// ##### SEX CONFIGURATION #####
+// ##### CONFIGURATION #####
 const sexConfig = [
     { key: "f", label: "FEMALE", color: "var(--female-color)", className: "f-state-detail" },
     { key: "m", label: "MALE", color: "var(--male-color)", className: "m-state-detail" },
 ];
+const traitsTooltip = <>Here you can find every anatomical trait available in the Taxa IdentiFAIR dataset for this species. You can see the full list of icons used in this website <a href='/howtouse#how-to-icons' target='_blank'><u>here</u></a>.</>
 
 
 // ##### RESOLVE SIDE ICONS #####
@@ -121,7 +122,7 @@ const SpeciesTraits = ({ traits }) => {
     // ##### RENDERING #####
     return (
         <div id="traits-section">
-            <h5>Species Traits:</h5>
+            <h5>Species Traits <Icon size={20} hover={false} tooltipText={traitsTooltip}/></h5>
             {traits && traits.length > 0 ? (
                 <Accordion
                     className="traits-accordion" 

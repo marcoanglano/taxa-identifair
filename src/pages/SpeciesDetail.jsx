@@ -1,6 +1,7 @@
 // ##### IMPORTS #####
 // COMPONENTS
 import ErrorComponent from "../components/Error";
+import Icon from "../components/Icon";
 import SD_card_info from "../components/SD_card_info.jsx";
 import SD_card_map from "../components/SD_card_map.jsx";
 import SD_card_ref from "../components/SD_card_ref.jsx";
@@ -44,6 +45,8 @@ export default function SpeciesDetail() {
   const gbifUrl = getGBIFLink(species?.gbif_id);
   const wormsUrl = getWormsLink(species?.aphia_id);
   const otherUrl = getOtherLink(species?.other_id);
+  // Tooltips
+  const logosTooltip = "Click on the buttons next to the scientific name to access other valuable websites describing this species.";
 
 
   // ##### ERROR (HARD DEPENDENCY) & LOADING #####
@@ -62,7 +65,7 @@ export default function SpeciesDetail() {
         {/* # Header (L) # */}
         <div id="species-header">
           <div id="species-name-container">
-            <h3 id="species-name">{species?.scientific_name}</h3>
+            <h3 id="species-name">{species?.scientific_name} <Icon size={30} tooltipText={logosTooltip}/></h3>
             <h4 id="species-authority">{species?.authority}</h4>
           </div>
           {/* # Links # */}

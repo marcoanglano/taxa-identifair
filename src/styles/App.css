@@ -19,7 +19,14 @@
 
 
 /* ##### NAVBAR ##### */
-#nav-container { display: flex; }
+#nav-container {
+  display: flex;
+  justify-content: space-between;
+}
+#nav-left, #nav-right {
+  display: flex;
+  flex-direction: row;
+}
 /* Button */
 .nav-btn {
   color: var(--sec-color);
@@ -39,7 +46,7 @@
 }
 .nav-active, .nav-active:hover { background: var(--prim-color-LL); }
 /* Page icons */
-#nav-icon {
+.nav-icon {
   color: var(--sec-color-DD);
   font-size: large;
 }
@@ -134,6 +141,7 @@
 
 /* ##### RESPONSIVE DESIGN ##### */
 @media (max-width: 768px) {
+  #nav-container { flex-direction: column; }
   .nav-btn {
     flex: 1;
     min-width: 0px;

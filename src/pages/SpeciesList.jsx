@@ -2,6 +2,7 @@
 // COMPONENTS
 import Accordion from "../components/Accordion";
 import ErrorComponent from "../components/Error";
+import Icon from "../components/Icon";
 import { FamilyAccordionSkeleton, SpeciesListSkeleton } from "../components/Skeleton";
 // HOOKS
 import { useFamilies } from "../hooks/useSpeciesList";
@@ -64,9 +65,12 @@ export default function SpeciesList() {
 
 
   // ##### RENDERING #####
+  // Help icon
+  const tooltipText = "Here you can access the full list of species available in the dataset, and their respective pages. Select a family, then a species to see its details.";
+
   return (
     <section>
-      <h3>Species List</h3>
+      <h3 id="species-list-title">Species List <Icon size={30} tooltipText={tooltipText} /></h3>
 
       {/* LOADING */}
       {loadingFamilies && <SpeciesListSkeleton />}
@@ -75,8 +79,6 @@ export default function SpeciesList() {
 
       {/* LOADED: SUCCESS */}
       {!loadingFamilies && !errorFamilies && (
-        <>
-          <p id="list-tutorial">In this page you can access the full list of species available in the dataset. Select a family, then a species to see its details.</p>
           <Accordion
             items={accordionItems}
             defaultAllOpen={false}
@@ -85,7 +87,6 @@ export default function SpeciesList() {
               if (nextIsOpen) fetchFamilySpecies(family);
             }}
           />
-        </>
       )}
     </section>
   );

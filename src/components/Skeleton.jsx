@@ -64,10 +64,7 @@ export const FamilyAccordionSkeleton = () => {
     return ( <Skeleton className="species-list" height="24px" width="200px" count={3} /> );
 }
 export const SpeciesListSkeleton = () => {
-    return ( <>
-        <p id="list-loading">Loading families...</p>
-        <Skeleton height="40px" margin="0 0 2px 0" count={2} />
-    </> );
+    return ( <Skeleton height="40px" margin="0 0 2px 0" count={4} /> );
 }
 
 // ##### SPECIES DETAIL #####
@@ -108,7 +105,6 @@ export const IdentifySkeleton = () => {
         <h3 id="identify-title">Identify</h3>
         <div id="identify-container">
           <div id="identify-left">
-            <Skeleton id="identify-tutorial-container" />
             <Skeleton id="filters-container" className="skel-filt-cont" />
             <Skeleton id="traits-container" />
           </div>

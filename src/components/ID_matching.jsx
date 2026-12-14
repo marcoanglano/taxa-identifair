@@ -9,12 +9,13 @@ import { useMemo } from "react";
 import { resolveLabels, resolveIcons } from "../utils/speciesHelpers";
 
 
-// ##### PROPS #####
+// ##### PROPS & VARIABLES #####
 export default function ID_matching({
     species = [],
     loading = false,
     selectedCount = 0
 }) {
+    const matchingTooltip = "The full list of species matching the selected traits and filters are displayed here. A '⚠️' symbol will appear in case of missing info for that species; because of these missing details, those species can't be completely excluded by the matching algorithm, but they will be displayed at the bottom of the list. Click on trait icons to see helpful drawings of each species' traits, divided by sex.";
 
 
     // ##### BUILDING ACCORDIONS #####
@@ -87,6 +88,7 @@ export default function ID_matching({
                                                 icons.forEach((iconUrl) => {
                                                     iconsToRender.push({
                                                         iconUrl,
+                                                        hover: false,
                                                         tooltipText: `${t.trait_name.toUpperCase()}: ${labels.toUpperCase()}${notes ? `. ${notes}.` : "."}${notesUrl ? " (Bar = 100 µm)" : ""}`
                                                     });
                                                 });
@@ -146,6 +148,7 @@ export default function ID_matching({
                                                                 className={`${sex.key}-state`}
                                                                 tooltipImage={notesUrl}
                                                                 tooltipText={<span>{item.tooltipText}</span>}
+                                                                hover={false}
                                                             />
                                                         ))}
                                                     </span>
@@ -168,7 +171,9 @@ export default function ID_matching({
     return (
         <div id="matching-container">
             <h4 className="title-margin">
-              Matching Species {selectedCount > 0 ? ` (${species.length})` : ""}
+              Matching Species
+              {selectedCount > 0 ? ` (${species.length}) ` : " "}
+              <Icon size={20} tooltipText={matchingTooltip} />
             </h4>
 
             {/* Conditions */}

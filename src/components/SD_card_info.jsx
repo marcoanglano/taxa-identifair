@@ -3,6 +3,7 @@
 // ##### IMPORTS #####
 // COMPONENTS
 import Accordion from "./Accordion.jsx";
+import Icon from "./Icon.jsx";
 // UTILS
 import { formatScientificName } from "../utils/speciesHelpers.jsx";
 
@@ -15,12 +16,13 @@ export default function SD_card_info({
     environment
 }) {
     const hasNomenclature = basionym || (synonyms && synonyms.length > 0);
+    const infoTooltip = "Here you can find taxonomic and environmental details of this species.";
 
 
     // ##### BUILDING ACCORDION #####
     const accItems = [{
         id: "acc-info-section",
-        title: "Info",
+        title: <>Info <Icon size={20} tooltipText={infoTooltip}/> </>,
         content: (
             <div className="acc-info-content">
                 

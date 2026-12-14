@@ -24,10 +24,6 @@
 
 
 /* ##### LEFT COLUMN: FILTERS, TRAITS ##### */
-#identify-tutorial-container {
-  min-height: 140px;
-  text-align: justify;
-}
 
 /* # Filters # */
 #filters-container {
@@ -237,7 +233,6 @@
     width: 100%;
   }
 
-  #identify-tutorial-container { min-height: 340px; }
   #filters-container { min-height: 240px; }
 
   /* # Mobile jump # */

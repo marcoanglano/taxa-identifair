@@ -1,6 +1,6 @@
 // ##### IMPORTS #####
 // COMPONENTS
-import ScrollToTop from "./components/ScrollToTop.jsx"
+import Scrolling from "./components/Scrolling.jsx"
 // LIB
 import React from "react"
 import ReactDOM from "react-dom/client"
@@ -16,7 +16,7 @@ import "./styles/index.css"
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <BrowserRouter>
-      <ScrollToTop />
+      <Scrolling />
       <App />
     </BrowserRouter>
   </React.StrictMode>,

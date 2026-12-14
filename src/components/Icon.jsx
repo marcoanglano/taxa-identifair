@@ -4,6 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { createPortal } from "react-dom";
 
 
+// ##### PROPS #####
 export default function Icon({
     iconUrl = null,
     size = 48,
@@ -13,63 +14,74 @@ export default function Icon({
     // Tooltip (optional)
     tooltipText = null,
     tooltipImage = null,
+    hover = true, // defines tooltip type
 }) {
 
-    // Initial settings
-    const [isHovered, setIsHovered] = useState(false);
+
+    // ##### STATES & HANDLERS #####
+    const [isOpen, setIsOpen] = useState(false);
     const [coords, setCoords] = useState({ top: 0, left: 0 });
     const iconRef = useRef(null);
-
-    if (!iconUrl) return null;
     const hasTooltip = Boolean(tooltipText || tooltipImage);
-
-    const updatePosition = () => {
+    const updatePosition = useCallback(() => {
         if (iconRef.current) {
             const rect = iconRef.current.getBoundingClientRect();
-            const iconCenter = rect.left + rect.width / 2;
-            setCoords({
-                top: rect.top,
-                left: iconCenter,
-            });
+            setCoords({ top: rect.top, left: rect.left + rect.width / 2, });
         }
-    };
+    }, []);
 
     // Handlers (Desktop)
     const handleMouseEnter = () => {
-        if (!hasTooltip) return;
+        if (!hasTooltip || !hover) return;
         updatePosition();
-        setIsHovered(true);
+        setIsOpen(true);
     };
     const handleMouseLeave = () => {
-        if (hasTooltip) setIsHovered(false);
+        if (hasTooltip && hover) setIsOpen(false);
     };
 
-    // Handlers (Mobile)
+    // Handlers (Click & Mobile)
     const handleTouchStart = (e) => {
         if (!hasTooltip) return;
         e.stopPropagation();
         updatePosition();
-        setIsHovered((prev) => !prev);
+        setIsOpen((prev) => !prev);
     };
     const handleClick = (e) => {
-        if (hasTooltip && window.matchMedia("(max-width: 768px)").matches) {
+        if (!hasTooltip) return;
+        if (!hover) {
             e.stopPropagation();
+            updatePosition();
+            setIsOpen((prev) => !prev);
+            return;
         }
+        if (window.matchMedia("(max-width: 768px)").matches) { e.stopPropagation(); }
     };
 
+    // Close tooltip on outside click/touch
     useEffect(() => {
-        if (!isHovered) return;
-        const handleOutsideTouch = (e) => {
-            if (iconRef.current && !iconRef.current.contains(e.target)) {
-                setIsHovered(false);
-            }
+        if (!isOpen) return;
+        const handleOutsideInteraction = (e) => {
+            if (iconRef.current && !iconRef.current.contains(e.target)) { setIsOpen(false); }
         };
-        window.addEventListener("touchstart", handleOutsideTouch);
-        return () => window.removeEventListener("touchstart", handleOutsideTouch);
-    }, [isHovered]);
+        window.addEventListener("click", handleOutsideInteraction);
+        window.addEventListener("touchstart", handleOutsideInteraction);
+        return () => {
+            window.removeEventListener("click", handleOutsideInteraction);
+            window.removeEventListener("touchstart", handleOutsideInteraction);
+        };
+    }, [isOpen, hover]);
 
-    // Icon style
-    const style = {
+    // Anchor tooltip position on resize
+    useEffect(() => {
+        if (!isOpen || !hover) return;
+        window.addEventListener("resize", updatePosition);
+        return () => { window.removeEventListener("resize", updatePosition); };
+    }, [isOpen, hover, updatePosition]);
+
+
+    // ##### ICON STYLE #####
+    const style = iconUrl ? {
         width: `${size}px`,
         height: `${size}px`,
         minWidth: `${size}px`,
@@ -85,125 +97,158 @@ export default function Icon({
         maskPosition: "center",
         WebkitMaskSize: "contain",
         maskSize: "contain",
+    } : {
+        width: `${size}px`,
+        height: `${size}px`,
+        minWidth: `${size}px`,
+        color: color,
+        fontSize: `${size * 0.85}px`,
+        lineHeight: 1,
+        display: "inline-flex",
+        alignItems: "center",
+        justifyContent: "center",
+        verticalAlign: "middle",
+        userSelect: "none",
     };
 
 
-    // RENDERING
-    return (
-        // === ICON ===
-        <>
+    // ##### RENDERING #####
+    return ( <>
+        {/* ### Icon ### */}
+        <span
+            ref={iconRef}
+            className={`icon-wrapper ${!hover && hasTooltip ? "icon-clickable" : ""}`.trim()}
+            onMouseEnter={handleMouseEnter}
+            onMouseLeave={handleMouseLeave}
+            onTouchStart={handleTouchStart}
+            onClick={handleClick}
+        >
             <span
-                ref={iconRef}
-                className="icon-wrapper"
-                onMouseEnter={handleMouseEnter}
-                onMouseLeave={handleMouseLeave}
-                onTouchStart={handleTouchStart}
-                onClick={handleClick}
+                className={className ? `${className}-icon` : undefined}
+                style={style}
+                aria-hidden="true"
             >
-                <span
-                    className={`${className}-icon`.trim()}
-                    style={style}
-                    aria-hidden="true"
-                />
+                {!iconUrl && "🛈"}
             </span>
-            
-            {/* === TOOLTIP === */}
-            {isHovered && hasTooltip && createPortal(
-                <TooltipBox 
-                    coords={coords} 
-                    tooltipImage={tooltipImage} 
-                    tooltipText={tooltipText} 
-                />,
-                document.body
-            )}
-        </>
-    );
+        </span>
+        {/* ### Tooltip ### */}
+        {isOpen && hasTooltip && createPortal(
+            <TooltipBox 
+                coords={coords} 
+                tooltipImage={tooltipImage} 
+                tooltipText={tooltipText}
+                isPinned={!hover}
+                onClose={() => setIsOpen(false)}
+            />,
+            document.body
+        )}  
+    </> );
 }
 
 
-// Tooltip function & rendering
-    function TooltipBox({ coords, tooltipImage, tooltipText }) {
-        const tooltipRef = useRef(null);
-        const [stylePos, setStylePos] = useState({
-            top: 0,
-            left: 0,
-            visibility: "hidden",
+// ##### TOOLTIP FUNCTION & RENDERING #####
+
+// ### Props & Settings ###
+function TooltipBox({
+    coords,
+    tooltipImage,
+    tooltipText,
+    isPinned,
+    onClose
+}) {
+    const tooltipRef = useRef(null);
+    const [stylePos, setStylePos] = useState({
+        top: 0,
+        left: 0,
+        visibility: "hidden",
+    });
+
+    // # Positioning logic #
+    const recalculatePosition = useCallback(() => {
+        if (!tooltipRef.current) return;
+        const tooltipRect = tooltipRef.current.getBoundingClientRect();
+        const tooltipWidth = tooltipRect.width;
+        const tooltipHeight = tooltipRect.height;
+        const padding = 12;
+        const gap = 8;
+        const viewportWidth = window.innerWidth;
+        const viewportHeight = window.innerHeight;
+        // Horizontal
+        let leftPos = coords.left - tooltipWidth / 2;
+        if (leftPos < padding) {
+            leftPos = padding;
+        } else if (leftPos + tooltipWidth > viewportWidth - padding) {
+            leftPos = viewportWidth - padding - tooltipWidth;
+        }
+        // Vertical
+        let topPos = coords.top - tooltipHeight - gap;
+        if (topPos < padding) {
+            topPos = padding;
+        } else if (topPos + tooltipHeight > viewportHeight - padding) {
+            topPos = viewportHeight - padding - tooltipHeight;
+        }
+        setStylePos({
+            top: `${topPos}px`,
+            left: `${leftPos}px`,
+            visibility: "visible",
         });
+    }, [coords]);
+    useLayoutEffect(() => {
+        recalculatePosition();
+    }, [recalculatePosition]);
+    useEffect(() => {
+        const handleScroll = () => onClose();
+        window.addEventListener("scroll", handleScroll, true);
+        return () => window.removeEventListener("scroll", handleScroll, true);
+    }, [onClose]);
 
-        const recalculatePosition = useCallback(() => {
-            if (!tooltipRef.current) return;
+    // # Close logic #
+    const handleBoxClick = (e) => {
+        e.stopPropagation();
+        if (e.target.closest("a")) onClose();
+    };
 
-            const tooltipRect = tooltipRef.current.getBoundingClientRect();
-            const tooltipWidth = tooltipRect.width;
-            const tooltipHeight = tooltipRect.height;
-
-            const padding = 12;
-            const gap = 8;
-            const viewportWidth = window.innerWidth;
-            const viewportHeight = window.innerHeight;
-
-            // Horizontal
-            let leftPos = coords.left - tooltipWidth / 2;
-            if (viewportWidth > 768) {
-                if (leftPos < padding) {
-                    leftPos = padding;
-                } else if (leftPos + tooltipWidth > viewportWidth - padding) {
-                    leftPos = viewportWidth - padding - tooltipWidth;
-                }
-            }
-            
-            // Vertical
-            let topPos = coords.top - tooltipHeight - gap;
-            if (topPos < padding) {
-                topPos = padding;
-            } else if (topPos + tooltipHeight > viewportHeight - padding) {
-                topPos = viewportHeight - padding - tooltipHeight;
-            }
-
-            setStylePos({
-                top: `${topPos}px`,
-                left: `${leftPos}px`,
-                visibility: "visible",
-            });
-        }, [coords]);
-
-        useLayoutEffect(() => {
-            recalculatePosition();
-        }, [recalculatePosition]);
-
-        useEffect(() => {
-            if (!tooltipRef.current) return;
-            const resizeObserver = new ResizeObserver(() => {
-                recalculatePosition();
-            });
-            resizeObserver.observe(tooltipRef.current);
-            return () => resizeObserver.disconnect();
-        }, [recalculatePosition]);
-
-        return (
-            <div
-                ref={tooltipRef}
-                className="fixed-tooltip-box"
-                role="tooltip"
-                style={{
-                    top: stylePos.top,
-                    left: stylePos.left,
-                    visibility: stylePos.visibility,
-                }}
-            >
-                {tooltipImage && (
-                    <img
-                    src={tooltipImage}
-                    alt={tooltipText || "Preview"}
-                    className="fixed-tooltip-img"
-                    onLoad={recalculatePosition}
-                    />
-                )}
-                {tooltipText && (
-                    <span
-                        className={tooltipImage ? "fixed-tooltip-text" : "fixed-tooltip-text-only"}
-                    >{tooltipText}</span>
-                )}
-            </div>
-        );
-    }
+    // ### Rendering ###
+    return (
+        <div
+            ref={tooltipRef}
+            className={`fixed-tooltip-box ${isPinned ? "tooltip-pinned" : ""}`.trim()}
+            role={isPinned ? "dialog" : "tooltip"}
+            onClick={handleBoxClick}
+            onTouchStart={(e) => e.stopPropagation()}
+            style={{
+                top: stylePos.top,
+                left: stylePos.left,
+                visibility: stylePos.visibility,
+                width: "max-content",
+                maxWidth: "min(400px, calc(100vw - 24px))",
+                whiteSpace: "normal",
+                overflowWrap: "break-word",
+            }}
+        >
+            {isPinned && (
+                <button
+                    type="button"
+                    className="fixed-tooltip-close"
+                    onClick={onClose}
+                    aria-label="Close tooltip"
+                >
+                    &times;
+                </button>
+            )}
+            {tooltipImage && (
+                <img
+                src={tooltipImage}
+                alt={tooltipText || "Preview"}
+                className="fixed-tooltip-img"
+                onLoad={recalculatePosition}
+                />
+            )}
+            {tooltipText && (
+                <span
+                    className={tooltipImage ? "fixed-tooltip-text" : "fixed-tooltip-text-only"}
+                >{tooltipText}</span>
+            )}
+        </div>
+    );
+}
